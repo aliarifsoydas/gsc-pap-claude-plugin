@@ -177,9 +177,11 @@ For a machine with no browser, create a token at [app.gscpap.com/account/tokens]
 
 ```bash
 codex plugin marketplace add aliarifsoydas/gsc-pap-claude-plugin
+codex plugin add gsc-pap@gsc-pap
+codex mcp login gsc-pap
 ```
 
-Then install **GSC PAP** from the plugin list and sign in when asked. For the server alone:
+For the server alone:
 
 ```bash
 codex mcp add gsc-pap --url https://mcp.gscpap.com/mcp
