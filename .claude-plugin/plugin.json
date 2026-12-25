@@ -1,35 +1,28 @@
 {
   "$schema": "https://claude.com/schemas/plugin.json",
   "name": "gsc-pap",
-  "version": "0.4.0",
-  "description": "Ask Claude about your Google Search Console, GA4 and Bing Webmaster Tools data: top queries, decaying pages, ranking trends, quick wins, cannibalization, Core Web Vitals, GA4 conversions per page, and Bing queries next to Google. 53 read-only tools, per-token site scoping and rate limits. Free, hosted MCP, no Google Cloud project required.",
+  "version": "0.5.0",
+  "description": "Google Search Console, GA4, Bing Webmaster Tools and PageSpeed data for your AI assistant: AI Overviews clicks, quick wins, content decay, indexing audits, weekly rank tracking and organic conversions. 55 tools and 6 SEO skills. Read-only on your Google and Bing data, hosted and free.",
   "author": {
     "name": "Ali Arif Soydas",
     "email": "support@gscpap.com",
     "url": "https://gscpap.com"
   },
   "homepage": "https://gscpap.com",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/aliarifsoydas/gsc-pap-claude-plugin"
-  },
+  "repository": "https://github.com/aliarifsoydas/gsc-pap-claude-plugin",
   "license": "MIT",
   "keywords": [
     "seo",
     "google-search-console",
     "gsc",
-    "search-analytics",
     "google-analytics-4",
-    "pagespeed-insights",
-    "mcp",
-    "model-context-protocol",
-    "marketing",
-    "site-audit",
+    "ga4",
     "bing-webmaster-tools",
-    "bing"
-  ],
-  "categories": [
-    "productivity",
-    "data"
+    "pagespeed-insights",
+    "core-web-vitals",
+    "ai-overviews",
+    "geo",
+    "rank-tracking",
+    "mcp"
   ]
 }

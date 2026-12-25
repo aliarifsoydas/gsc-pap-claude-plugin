@@ -1,7 +1,7 @@
 {
   "name": "gsc-pap",
-  "version": "0.4.0",
-  "description": "Read-only Google Search Console, GA4, Bing Webmaster Tools, PageSpeed Insights and live SERPs over MCP. Hosted and free; sign in with Google on first use.",
+  "version": "0.5.0",
+  "description": "Google Search Console, GA4, Bing Webmaster Tools, PageSpeed Insights, AI Overviews clicks and rank tracking over MCP, with 6 SEO skills. Read-only on your Google and Bing data. Hosted and free; sign in with Google on first use.",
   "mcpServers": {
     "gsc-pap": {
       "httpUrl": "https://mcp.gscpap.com/mcp"

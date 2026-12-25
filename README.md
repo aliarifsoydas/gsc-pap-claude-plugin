@@ -1,13 +1,16 @@
 # GSCPAP - Google Search Console, GA4 & Bing Webmaster Tools MCP Server for Claude, ChatGPT and Cursor
 
+[![com.gscpap/gsc-pap MCP connector](https://glama.ai/mcp/connectors/com.gscpap/gsc-pap/badges/score.svg)](https://glama.ai/mcp/connectors/com.gscpap/gsc-pap)
+
 Ask Claude about your Google Search Console data: top queries, decaying pages, ranking trends, quick wins, cannibalization, Core Web Vitals, and GA4 conversions per landing page. Connect Bing Webmaster Tools too and ask about Bing next to Google.
 
-**Free. 53 tools, read-only on your Google and Bing data. Hosted, so there is no Google Cloud project, no Python and no JSON credentials to manage.** You sign in with Google at [gscpap.com](https://gscpap.com) and connect; the OAuth client is already registered, for everyone.
+**Free. 55 tools and 6 SEO skills, read-only on your Google and Bing data. Hosted, so there is no Google Cloud project, no Python and no JSON credentials to manage.** You sign in with Google at [gscpap.com](https://gscpap.com) and connect; the OAuth client is already registered, for everyone.
 
 | | |
 |---|---|
 | Price | Free, $0. No credit card, no trial clock, no paid tier today. [Pricing](https://gscpap.com/pricing) |
-| Tools | 53, all read-only |
+| Tools | 55. None can change anything in Google or Bing; three save to your own GSC PAP account (tracked keywords, feature requests, gap reports) |
+| Skills | 6 SEO workflows in [`skills/`](skills), for Claude Code, Codex, Cursor, Gemini CLI, Kiro and any agent that reads `SKILL.md` |
 | Data sources | Search Console, Google Analytics 4, Bing Webmaster Tools, PageSpeed Insights, live Google SERPs |
 | MCP endpoint | `https://mcp.gscpap.com/mcp` (streamable HTTP) |
 | Auth | Google sign-in. OAuth 2.0 with Dynamic Client Registration for connectors, or a bearer token for config-file clients |
@@ -17,6 +20,11 @@ Ask Claude about your Google Search Console data: top queries, decaying pages, r
 
 ## What's new
 
+- **2026-12-26** v0.5: six SEO skills, one-command install for Claude Code and Codex with browser sign-in instead of a token, and a portable [Agent Plugins](https://agent-plugins.org) manifest
+- **2026-12-13** Chat in the dashboard (beta): ask about your data at [app.gscpap.com/account/chat](https://app.gscpap.com/account/chat) without connecting an assistant, ten questions a day
+- **2026-12-09** AI Overviews and AI Mode: `get_performance_overview` and `search_analytics_query` take `scope="generativeAi"` for the clicks and impressions Google's AI features send you, by page, country, device and date from 18 May 2026
+- **2026-12-09** Instagram, YouTube, TikTok and X accounts you added to Search Console return their search data
+- **2026-11-30** Rank tracking: `track_keywords` checks your keywords on live Google results every week, `keyword_rankings` shows them week by week with the sites above you
 - **2026-11-19** Bing Webmaster Tools, v0.4: nine `bing_` tools for Bing queries, pages, daily clicks and impressions, crawl health, backlinks, sitemaps and Bing's own keyword research. Connect Bing as a separate, read-only grant at app.gscpap.com/account/integrations. Your Bing data is archived every night, so its history outlasts the roughly 16 months Bing keeps
 - **2026-11-19** `ga4_archive`: read the nightly copy of your GA4 data (totals, channels, source/medium, landing pages, pages, events, countries, devices), even when Google access lapses
 - **2026-11-19** Every GA4 property and Bing site has its own on/off switch at app.gscpap.com/account/sites, and a token limited to certain sites can be limited to certain properties and Bing sites too
@@ -34,7 +42,7 @@ Every change, with dates: [gscpap.com/changelog](https://gscpap.com/changelog)
 
 ## What it adds
 
-A single MCP server (`gsc-pap`) exposing 53 tools over the Search Console, Google Analytics 4, Bing Webmaster Tools, PageSpeed Insights and SERP APIs:
+A single MCP server (`gsc-pap`) exposing 55 tools over the Search Console, Google Analytics 4, Bing Webmaster Tools, PageSpeed Insights and SERP APIs:
 
 **Spot quick SEO wins**
 - `find_quick_wins`: queries at positions 5 to 20 with at least 100 impressions but under 5% CTR, which is where a title or snippet rewrite pays
@@ -54,6 +62,8 @@ A single MCP server (`gsc-pap`) exposing 53 tools over the Search Console, Googl
 - `serp_top_results`: the live top organic results for a query and country, plus which SERP features are present (featured snippet, map pack, People Also Ask; AI Overviews are reported as unknown)
 - `serp_competitor_analysis`: where your domain sits for a query and the full top 10 around it
 - `serp_features_audit`: up to 25 queries at once, to explain a low CTR at a good position
+- `track_keywords`: save keywords for a weekly check on live Google results, each for one country, language and device
+- `keyword_rankings`: tracked positions week by week, the sites ranking above you, and Search Console's own figure alongside
 
 **Diagnose performance and Core Web Vitals**
 - `pagespeed_insights`: Lighthouse audit, the four scores, Core Web Vitals and the top opportunities
@@ -67,8 +77,8 @@ A single MCP server (`gsc-pap`) exposing 53 tools over the Search Console, Googl
 - `find_new_pages`: pages Search Console started showing this week, and whether each has earned a click yet
 
 **Pull performance data**
-- `get_performance_overview`: clicks, impressions, CTR and position in one line, for any date range or the last N days
-- `search_analytics_query`: the whole Search Analytics surface, any dimension and filter
+- `get_performance_overview`: clicks, impressions, CTR and position in one line, for any date range or the last N days; `scope="generativeAi"` gives AI Overviews and AI Mode with their share of your search traffic
+- `search_analytics_query`: the whole Search Analytics surface, any dimension and filter, including branded and non-branded, hourly data and AI features by page
 - `get_search_by_page_query`: the query mix behind one page
 
 **See how AI assistants send you traffic (GEO)**
@@ -145,47 +155,69 @@ The server implements OAuth 2.0 with Dynamic Client Registration (RFC 7591), so 
 
 ChatGPT supports the same flow, but custom MCP connections there are a Business and Enterprise/Edu feature on ChatGPT web, which is OpenAI's rule rather than ours: [Connect ChatGPT to Google Search Console](https://gscpap.com/integrations/chatgpt).
 
-### Claude Code: let Claude install it (about 30 seconds)
+### Claude Code: install the plugin (server and skills)
 
-1. Open [gscpap.com](https://gscpap.com) and sign in with Google (read-only Search Console scope)
-2. Pick which sites to grant access to. This is a per-site allowlist on top of the OAuth scope
-3. On [app.gscpap.com/account/tokens](https://app.gscpap.com/account/tokens), hit **+ New token**, then click **Copy install prompt** under the Claude Code tab
-4. Paste that prompt into any Claude Code session. Claude runs the install command, verifies it, and lists your sites so you can see that it worked
-
-### Manual install
-
-If you would rather drive the CLI yourself:
-
-```bash
-claude mcp add --transport http --scope user gsc-pap https://mcp.gscpap.com/mcp \
-  --header "Authorization: Bearer YOUR_TOKEN_HERE"
+```
+/plugin install gsc-pap --marketplace aliarifsoydas/gsc-pap-claude-plugin
 ```
 
-This plugin variant reads a `${GSC_PAP_TOKEN}` env var instead. Set it once:
+Then run `/mcp`, choose `gsc-pap` and sign in with Google in the browser. On older versions of Claude Code add the marketplace first: `/plugin marketplace add aliarifsoydas/gsc-pap-claude-plugin`, then `/plugin install gsc-pap@gsc-pap`.
+
+Only want the server, without the skills?
 
 ```bash
-# macOS / Linux
-echo 'export GSC_PAP_TOKEN="paste-your-token-here"' >> ~/.zshrc
-source ~/.zshrc
-
-# Windows (PowerShell, persistent)
-[Environment]::SetEnvironmentVariable("GSC_PAP_TOKEN", "paste-your-token-here", "User")
+claude mcp add --transport http --scope user gsc-pap https://mcp.gscpap.com/mcp
 ```
 
-Restart Claude Code, or run `claude mcp list` to check, and the `gsc-pap` server shows up as Connected.
+For a machine with no browser, create a token at [app.gscpap.com/account/tokens](https://app.gscpap.com/account/tokens) and add `--header "Authorization: Bearer YOUR_TOKEN"`.
+
+*Upgrading from 0.4 or older:* the plugin no longer reads `GSC_PAP_TOKEN`. Run `/mcp` once and sign in, or keep your token with the command above.
+
+### Codex (server and skills)
+
+```bash
+codex plugin marketplace add aliarifsoydas/gsc-pap-claude-plugin
+```
+
+Then install **GSC PAP** from the plugin list and sign in when asked. For the server alone:
+
+```bash
+codex mcp add gsc-pap --url https://mcp.gscpap.com/mcp
+codex mcp login gsc-pap
+```
+
+Full guide: [Connect Codex CLI to Google Search Console](https://gscpap.com/integrations/codex-cli).
+
+### Gemini CLI (server and skills)
+
+```bash
+gemini extensions install https://github.com/aliarifsoydas/gsc-pap-claude-plugin
+```
+
+### Only the skills, in any agent
+
+```bash
+npx skills add aliarifsoydas/gsc-pap-claude-plugin
+```
+
+| Skill | What it does |
+|---|---|
+| [`weekly-seo-report`](skills/weekly-seo-report/SKILL.md) | What moved this week, why, and up to three things to do about it |
+| [`seo-quick-wins`](skills/seo-quick-wins/SKILL.md) | Striking distance keywords, low CTR and cannibalization, with the edit to make |
+| [`traffic-drop-diagnosis`](skills/traffic-drop-diagnosis/SKILL.md) | When a drop started, which slice of the site it hit, and the likely cause |
+| [`indexing-audit`](skills/indexing-audit/SKILL.md) | Which sitemap URLs are not indexed, grouped by reason and fix |
+| [`ai-search-visibility`](skills/ai-search-visibility/SKILL.md) | Clicks from AI Overviews and AI Mode, visits from ChatGPT and other assistants |
+| [`organic-conversions`](skills/organic-conversions/SKILL.md) | Which search pages bring conversions and revenue, joined to GA4 |
 
 ### Cursor
 
-Create a token at [app.gscpap.com/account/tokens](https://app.gscpap.com/account/tokens), then add this to `~/.cursor/mcp.json` (Windows: `%USERPROFILE%\.cursor\mcp.json`):
+Add this to `~/.cursor/mcp.json` (Windows: `%USERPROFILE%\.cursor\mcp.json`). Cursor opens the Google sign-in when it connects; to use a token instead, create one at [app.gscpap.com/account/tokens](https://app.gscpap.com/account/tokens) and add `"headers": {"Authorization": "Bearer YOUR_TOKEN"}`:
 
 ```json
 {
   "mcpServers": {
     "gsc-pap": {
-      "url": "https://mcp.gscpap.com/mcp",
-      "headers": {
-        "Authorization": "Bearer YOUR_TOKEN"
-      }
+      "url": "https://mcp.gscpap.com/mcp"
     }
   }
 }
